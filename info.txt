@@ -1,0 +1,1 @@
+Instead of working with sql and no sql query , we can work with ORM(Object Relatinal Mapping) which helps us to write query in python to create , read, update and delete data

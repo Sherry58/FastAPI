@@ -1,7 +1,18 @@
 from fastapi import FastAPI,HTTPException
 from app.schema import postCreate,postResponse
+from app.db import create_db_and_tables,Post,get_async_session
+from sqlalchemy.ext.asyncio import AsyncSession
+from contextlib import asynccontextmanager
 
-app = FastAPI()
+@asynccontextmanager
+async def lifespasn(app:FastAPI):
+    await create_db_and_tables()
+    yield
+    #Cleanup
+
+
+
+app = FastAPI(lifespan=lifespasn)
 
 text_post = {
     1: {
@@ -59,13 +70,7 @@ def get_post_by_id(id: int):
     return text_post[id]
         
 @app.post("/posts")
-def create_post(post:postCreate):
-    new_post = {"title":post.title,"content":post.content}
-    text_post[max(text_post.keys())+1]=new_post
-    return new_post
-
-@app.post("/posts")
-def create_post_updated(post:postCreate)->postResponse:
+def create_post(post:postCreate)->postResponse:
     new_post = {"title":post.title,"content":post.content}
     text_post[max(text_post.keys())+1]=new_post
     return new_post
