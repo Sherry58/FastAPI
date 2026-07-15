@@ -5,6 +5,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from contextlib import asynccontextmanager
 from sqlalchemy import select
 
+from app.images import imagekit
+
 @asynccontextmanager
 async def lifespasn(app:FastAPI):
     await create_db_and_tables()
